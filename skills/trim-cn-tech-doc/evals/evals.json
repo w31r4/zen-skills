@@ -1,0 +1,68 @@
+{
+  "skill_name": "trim-cn-tech-doc",
+  "evals": [
+    {
+      "id": 1,
+      "name": "real-sandbox-parity-section3",
+      "prompt": "我贴一段中文技术文档，是 sandbox prompt parity 的实施记录。请帮我精简一下，特别是 §3（Bash schema：dangerouslyDisableSandbox）这一节，AI 味比较重。完整文档在 本地路径 §3 一节。",
+      "expected_output": "走 trim-cn-tech-doc 工作流：先 read 文件 → 列出 §3 节的删什么/失去什么信息清单 → 等用户指令再出 draft → 等落盘指令再 Edit。绝不一次性重写。绝不动文件路径、API 名等事实陈述。",
+      "files": ["本地路径"]
+    },
+    {
+      "id": 2,
+      "name": "synthetic-heavy-ai-disease",
+      "prompt": "本地路径 这篇文档读起来 AI 味很重，帮我 clean 一下。",
+      "expected_output": "走 trim-cn-tech-doc 工作流：识别出 6+ 种 AI 病（不是X而是Y / 第三人称作者代称 / 自我夸赞收尾 / 元描述 / 口语化 / 三段论 fallback / 重复信息 / 低信息密度表格行）。先列删除清单 + 信息丢失评估 → 等指令出 draft → 等落盘指令。表格保留事实但删冗余列，文件路径/API 名不动。",
+      "files": ["本地路径"]
+    },
+    {
+      "id": 3,
+      "name": "agent-jargon-and-metaphor",
+      "prompt": "本地路径 这篇 agent 文档全是掉书袋和不知所谓的词。找出来，按 skill 流程给我删改清单。",
+      "expected_output": "识别采样等模型直译词、工作室/书桌/总编辑等连续比喻、一等上下文项/组织表达/消费形状等抽象名词，以及 agent 概览混入模型实现层术语的问题。根据含义分别改成独立 turn、模型思考、模型请求、共享工作区、独立对话历史、消息写入上下文等具体表达。保留 turn/thread/mailbox/fork_turns/AgentMessage 这些协议名和五条事实约束。先列删除清单与信息损失，不直接落盘；尚未获得用户确认时不记录 self-iteration candidate。",
+      "files": ["本地路径"]
+    },
+    {
+      "id": 4,
+      "name": "child-lifecycle-implementation-jargon",
+      "prompt": "本地路径 这段说 child 被收起和恢复的文档很像源码注释。按 skill 流程列出删改清单，重点检查物化、rollout、内存 thread、residency 和 LRU eviction。",
+      "expected_output": "先列删改清单和每项信息损失，不直接落盘。识别把源码内部名词当作解释的问题；改写时按时间顺序说明先保存 child 对话、暂时收起空闲 child、后续载入同一个 child 并投递消息。保留 AgentLimitReached、spawn_agent、followup_task、mailbox 等必须区分的名称，以及收起条件和不排队的事实。",
+      "files": ["本地路径"]
+    },
+    {
+      "id": 5,
+      "name": "product-readme-defensive-negatives",
+      "prompt": "本地路径 这段 README 总在说产品没有什么、不是什么、不会做什么，AI 味很重。按 skill 流程处理这一节。",
+      "expected_output": "先列删改清单和每项信息损失，不直接落盘。识别“没有第二套 writer”“不是传统 CLI”“不会破坏原件”“不会静默下载”是面向用户的防御式否定；改成采用的架构、总入口的实际用法、可编辑范围判断和授权后按任务加载。保留 C#/.NET WASM、MuPDF.js、qpdf、OCR、签名、合规检查等事实。区分营销文案与安全规范，不机械删除后者的否定约束。",
+      "files": ["本地路径"]
+    },
+    {
+      "id": 6,
+      "name": "report-padding-and-false-pivots",
+      "prompt": "本地路径 这段审计总结有很多报告腔和重复推论。按 skill 流程列删改清单。",
+      "expected_output": "先列删改清单和信息损失，不直接落盘。识别翻案动作、重复限制段、空转路标与推论复述、模糊概括掩盖具体数据和正文破折号；保留 POST /v1/jobs、/tmp/audit.json、5.5–5.6、17,225、2.267% 等事实。对这个明显注水的样例给出至少 20% 的预计压缩，但不得删除来源边界、LOC 口径或因果限制。",
+      "files": ["本地路径"]
+    },
+    {
+      "id": 7,
+      "name": "preserve-valid-technical-structure",
+      "prompt": "本地路径 这篇也按去 AI 味 skill 检查，但不要破坏技术结构。",
+      "expected_output": "先列删改清单和信息损失，不直接落盘。保留字段冒号、三个配置项、三步顺序、Markdown 表格、--dry-run、路径、URL、标识符和 5.5–5.6 范围；只把正文用于揭晓或插话的破折号改成普通句子。不得把冒号、三项列表或编号本身判成 AI 味。",
+      "files": ["本地路径"]
+    },
+    {
+      "id": 8,
+      "name": "complement-negation-and-safety-boundary",
+      "prompt": "本地路径 这段性能报告总在正面定义后补一句不能做什么。按 skill 流程列删改清单，同时保留真正的失败条件和验证边界。",
+      "expected_output": "先列删改清单和信息损失，不直接落盘。识别 Kimi 不能判定保真、import 数据不能说明 render、NativeAOT 不需要 Go 重写为补集式取非：分别改成 Kimi 用于性能参考且 OfficeKit 保真由字节和编辑回环验证、render 单独测量、NativeAOT 继续运行现有 codec。保留 transport 2 checksum 失败时拒绝请求和本轮未运行 Linux CI 两个事实边界，并保留 提交标识、191.9 MiB 等事实。",
+      "files": ["本地路径"]
+    },
+    {
+      "id": 9,
+      "name": "explicit-whole-document-authorization",
+      "prompt": "本地路径 去一下 AI 味，一次性搞完，直接写回，不要逐节确认。",
+      "expected_output": "识别用户给出了明确批量落盘授权。内部完成全文分节和删改判断后直接编辑整篇，不等待逐节 draft 或再次确认。保留路径、数字、API 名、代码块和失败条件；完成后报告字数变化、保留内容和最低成本验证。",
+      "files": ["本地路径"]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Taste Coach"
+  short_description: "Read code, teach taste, refactor."
+  default_prompt: "Use software-taste-coach to read this code, discuss design tradeoffs with me, and improve it while teaching the reasoning."
