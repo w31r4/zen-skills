@@ -1,0 +1,6 @@
+interface:
+  display_name: "SRH (说人话)"
+  short_description: "没跟上刚才讲的，退一步补前提、用大白话重新讲。"
+
+policy:
+  allow_implicit_invocation: false

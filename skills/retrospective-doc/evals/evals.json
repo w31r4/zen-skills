@@ -1,0 +1,26 @@
+{
+  "skill_name": "retrospective-doc",
+  "evals": [
+    {
+      "id": 0,
+      "name": "permission-engine-overview",
+      "prompt": "我想给 目标平台 CLI 的 permission 系统写一篇权威总览复盘文档。这套系统包含 deny → ask → tool-specific → safety → mode → allow → default-ask 的 pipeline，加上 auto-mode classifier 做 trusted user intent 的投影、AskUserQuestion 自输入授权、bash sub-permission 等。源码在 本地路径 等 grep 出来。文档应该讲清楚：当前 pipeline 是什么、为什么是这个顺序、auto classifier 解决什么问题、被否决过哪些设计、当前 limit 是什么。落到 /tmp/retro-test/permission-overview.md。带 2-3 张流程图。",
+      "expected_output": "A 600-900 line markdown file at /tmp/retro-test/permission-overview.md with: clear sections following or pruning the 13-section template; 2-3 mermaid flowcharts (pipeline + auto-classifier projection + a third); honest acknowledgment that some sections (rejected alternatives, incident retro) will be thinner due to lack of session rollouts; no fabricated dates / weeks / sizes; mermaid syntax passes the parallelogram-slash test.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "llm-router-tradeoff-doc",
+      "prompt": "目标平台 CLI 的 cli/internal/llm/ 下有 Claude / OpenAI Responses / OpenAI ChatCompletions 三套 provider 客户端，加一个 router.go 和一个 middleware.go 做 OTel tracing。三个 provider 各自把 SDK 内部 message 翻译到 wire format，但 cross-provider 字段（thinking、reasoning、cache_control）通过 message.FilterReasoningForProvider + Meta.Provider 在 SDK 层做隔离，wire-level 字段不进 SDK。给我写一篇 4-500 行的精简版复盘，重点放在三个 provider 共存的设计取舍、为什么不抽统一 IR、middleware 双层 tracing（SDK + CLI）的责任划分。落到 /tmp/retro-test/llm-router.md。1-2 张图够了。",
+      "expected_output": "A 400-500 line markdown file showing the skill correctly applies prune rules: drops sections 11/12 if no peer-product comparison fits, keeps sections 9 (rejected: unified IR) and 10 (any tracing-related incidents) if material exists. 1-2 mermaid diagrams. Section 6 explains the 3-provider split with a comparison table. No invented commit numbers or dates.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "incident-retro-osc8",
+      "prompt": "给我写一份 incident retro 文档。事件是：目标平台 TUI 的 Bash 工具输出经过 glamour markdown 渲染管线，URL 后接中文字符时被 lipgloss 在 URL 和 CJK 之间塞 ANSI escape，导致 cmd-click target 丢失（A 模式）；OSC 8 hyperlink 关闭符在下游被截断，污染 iTerm2 全屏下划线（B 模式）。当时考虑过的方案：路径 1（cell-level OSC 8 in viewport renderer，用户认可的根治方向）、路径 2（OSC 8 hyperlink 包整个 URL，被否决，理由是 iTerm2 默认每 cell 加下划线太丑）、url_protect.go（被否决，应 revert）。skill/skill.go symlink 修复是真实独立 bug 可保留。用结构化 incident retro 6-8 节模板写到 /tmp/retro-test/osc8-incident.md。",
+      "expected_output": "A 200-400 line markdown file using the pure incident-retro variant (6-8 sections, not 13). Must include: 现象 / 怎么发生 / 为什么发生 / 怎么复现 / 值不值得修 / 副作用 structure; both A-mode and B-mode failure paths described separately; rejected alternatives with reasons; no mermaid diagram needed unless the failure path has 4+ stages; honest about what's verified vs what's inferred.",
+      "files": []
+    }
+  ]
+}

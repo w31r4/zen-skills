@@ -1,37 +1,54 @@
 # zen-skills
 
-个人沉淀的 AI Agent 技能仓库，聚焦软件设计品味、第一性原理学习、边界抽象与中文技术文档精简。
+个人通用 AI Agent Skill 仓库，单一事实源位于 `~/.config/zen-skills`，通过软链同步到本机多端 Agent（Antigravity / Codex / Claude Code / Pi）。
 
 ## 收录技能
 
-| 技能 | 用途 | 触发方式 |
-|---|---|---|
-| `software-taste` | 苏格拉底式软件品味工作坊：围绕表结构、状态所有权、生命周期、抽象深度与 Agent DSL 展开设计推演和取舍审查 | 自动匹配或显式点名 |
-| `software-taste-coach` | 基于当前代码库的多轮设计品味教学与重构引导 | 自动匹配或显式点名 |
-| `zen-mylearn` | 第一性原理学习技能：通过物理载体锚定、替代质疑、白纸再发明与生产故障压测吃透陌生系统或协议 | 仅显式点名 `$zen-mylearn` |
-| `abstract-like-zen` | 从第一性原理收敛系统或模块的最小边界契约、职责所有权与生产不变量 | 自动匹配或显式点名 |
-| `trim-cn-tech-doc` | 分段精简中文技术文档，删除 AI 腔与空泛修辞，保留事实、代码块与结构 | 自动匹配或显式点名 |
+### 模型 / 双向触发（Model-invoked）
 
-## 本地安装与多端共享
+| 技能 | 用途 |
+|---|---|
+| [`collab`](./skills/collab/SKILL.md) | 动态探测本机 `pi` / `codex` / `claude` 可用模型，执行独立只读 `review`、冷读 `battle` 或隔离 `worktree` 试写 |
+| [`grilling`](./skills/grilling/SKILL.md) | 沿设计树前沿分轮拷问高返工结构决策（事实自查、推荐答案、收尾输出决策总结表） |
+| [`agents-md`](./skills/agents-md/SKILL.md) | 管理 `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`：改前亮出现状与减法核查、确认落盘、改后输出全文 |
+| [`software-taste`](./skills/software-taste/SKILL.md) | 苏格拉底式软件品味工作坊：围绕表结构、状态所有权、生命周期、抽象深度与 Agent DSL 展开设计审查 |
+| [`abstract-like-zen`](./skills/abstract-like-zen/SKILL.md) | 从第一性原理收敛系统或模块的最小边界契约、职责所有权与生产不变量 |
+| [`trim-cn-tech-doc`](./skills/trim-cn-tech-doc/SKILL.md) | 逐节精简已有中文技术文档，先列删减清单与信息损失，确认后再重写落盘 |
+| [`plain-mr-summary`](./skills/plain-mr-summary/SKILL.md) | 用大白话总结 MR / PR / 分支改动与问题根因 |
+| [`retrospective-doc`](./skills/retrospective-doc/SKILL.md) | 把已完成的多阶段工程或长 PR 整理成保留取舍与演进脉络的复盘综述 |
+| [`write-like-me`](./skills/write-like-me/SKILL.md) | 检索用户历史写作样本以对齐表达风格 |
+| [`dotfile-alchemist`](./skills/dotfile-alchemist/SKILL.md) | 在 macOS 上恢复、适配并验证 `dotm` 管理的 dotfiles 环境 |
 
-仓库采用软链接方式将 `skills/` 挂载到本机的 `~/.agents/skills` 与 `~/.codex/skills`，确保 Codex、Antigravity 等工具共用同一份受 Git 跟踪的技能源码：
+### 仅手动触发（User-invoked）
+
+| 技能 | 用途 |
+|---|---|
+| [`srh`](./skills/srh/SKILL.md) | 没跟上当前讲解时急停：退一步补前提、结合真实代码或数据用大白话重讲 |
+| [`handoff`](./skills/handoff/SKILL.md) | 把当前会话压缩成跨工具交接单写进 OS 临时目录（带时间戳提醒、推荐技能与脱敏） |
+| [`zen-mylearn`](./skills/zen-mylearn/SKILL.md) | 仅显式点名 `$zen-mylearn`：通过物理载体锚定、白纸再发明与故障压测吃透陌生系统 |
+
+## 本地安装与漂移校验
+
+仓库推荐直接克隆到 `~/.config/zen-skills`，使用 `./scripts/link-skills.sh` 统一管理四端软链（`~/.agents/skills`、`~/.codex/skills`、`~/.claude/skills`、`~/.pi/agent/skills`）：
 
 ```bash
-chmod +x ./install.sh
-./install.sh                  # 同时链接到 ~/.agents/skills 与 ~/.codex/skills
-./install.sh --target agents  # 仅链接到 ~/.agents/skills
-./install.sh --target codex   # 仅链接到 ~/.codex/skills
+chmod +x ./scripts/link-skills.sh ./install.sh
+./scripts/link-skills.sh            # 同步四端软链（原真实目录备份到 /tmp/zen-skills-backups/）
+./scripts/link-skills.sh --check    # 只读核查四端漂移，存在缺失或旧副本时返回非零
+./scripts/link-skills.sh --target codex  # 仅同步指定端（agents|codex|claude|pi|all）
 ```
 
-若目标路径下已存在非软链接的旧目录，`install.sh` 会先备份为 `<name>.bak.<timestamp>` 再创建软链接。
+> `./install.sh` 保留为对 `./scripts/link-skills.sh` 的兼容封装。
 
 ## 日常更新流程
 
-直接修改本仓库 `skills/` 下的文件（或通过本机软链接目录原地修改），验证通过后提交并推送：
+1. 直接在 `~/.config/zen-skills/skills/` 下增改 Skill（同步更新本 `README.md`）。
+2. 新增、删除或重命名 Skill 后运行 `./scripts/link-skills.sh && ./scripts/link-skills.sh --check`。
+3. 跑完语法与功能校验后本地提交：
 
 ```bash
 git status
 git add -A
-git commit -m "feat: refine skill guidance"
+git commit -m "feat: refine skills"
 git push
 ```

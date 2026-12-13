@@ -1,0 +1,6 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Compact the conversation into a /tmp handoff doc"
+
+policy:
+  allow_implicit_invocation: false
