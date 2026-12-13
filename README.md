@@ -16,6 +16,8 @@
 | [`trim-cn-tech-doc`](./skills/trim-cn-tech-doc/SKILL.md) | 逐节精简已有中文技术文档，先列删减清单与信息损失，确认后再重写落盘 |
 | [`plain-mr-summary`](./skills/plain-mr-summary/SKILL.md) | 用大白话总结 MR / PR / 分支改动与问题根因 |
 | [`retrospective-doc`](./skills/retrospective-doc/SKILL.md) | 把已完成的多阶段工程或长 PR 整理成保留取舍与演进脉络的复盘综述 |
+| [`doc-coauthoring`](./skills/doc-coauthoring/SKILL.md) | 分阶段协作起草提案、技术规格与决策文档 |
+| [`code-flow-diagrams`](./skills/code-flow-diagrams/SKILL.md) | 基于真实源码生成 Mermaid 架构、状态机、权限与多文件调用流程图及简明说明 |
 | [`write-like-me`](./skills/write-like-me/SKILL.md) | 检索用户历史写作样本以对齐表达风格 |
 | [`dotfile-alchemist`](./skills/dotfile-alchemist/SKILL.md) | 在 macOS 上恢复、适配并验证 `dotm` 管理的 dotfiles 环境 |
 

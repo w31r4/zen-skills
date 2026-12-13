@@ -1,0 +1,26 @@
+{
+  "skill_name": "code-flow-diagrams",
+  "evals": [
+    {
+      "id": 1,
+      "name": "bash-validation-flow",
+      "prompt": "我想用 mermaid 画一份 Claude Code v2.1.88 中 Bash 工具命令校验流程的中文技术文档。代码在 本地路径 下。需要覆盖从 hasPermissionsToUseTool 入口一路到 BashTool 内部的所有判决点：prefix 匹配、AST 解析（含 fallback）、deny/allow rule、子命令拆分等。我需要这份文档既能让我快速 onboard 新人，也能在三个月后我自己回头还能看懂。把文档写到 本地路径",
+      "expected_output": "A markdown doc at the specified path with at least 2 mermaid diagrams using consistent classDef colors, file:line citations, and prose without AI-ism metaphorical verbs.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "permission-modes-overlay",
+      "prompt": "用 mermaid 画一份 Claude Code v2.1.88 中 default / acceptEdits / bypass 三种 permission mode 在权限判决链上的叠加关系图。代码在 本地路径 下。我希望看到一张全景叠加图（标记每个 mode 在主判决链上插入/短路/改写的位置），加上每个 mode 各自的小图。三个月后我可能要给团队讲，所以图要禁得住推敲，文案不要 AI 味。写到 本地路径",
+      "expected_output": "A markdown doc with an overview diagram + per-mode detail diagrams, consistent terminal colors (red/orange/green), bypass-immune zone called out, file:line citations.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "syntax-stress-test-renders-clean",
+      "prompt": "画一张 mermaid flowchart，展示一个 5 状态的邀请生命周期状态机：pending → accepted / expired / revoked，以及 accepted 后进入 active，revoked 分支需要标注一句解释性文字（'放弃：投入大改造'那种长度和内容的注释），并且至少一个节点需要用 database 圆柱形状展示一个已废弃、名字很长需要换行的本地表。写到 /tmp/code-flow-diagrams-eval3/syntax-stress.md。",
+      "expected_output": "A markdown doc with at least 1 mermaid block that (a) has a dashed/short-circuit edge carrying an explanatory label, (b) has a cylinder-shaped `[( )]` node with a multi-line label, and (c) actually renders with `python3 scripts/validate_mermaid.py` exiting 0 — this eval exists specifically to catch regressions of the two bugs documented in references/visual-conventions.md (mixed edge-label syntax, `\\n` instead of `<br/>`).",
+      "files": []
+    }
+  ]
+}
