@@ -1,6 +1,6 @@
 ---
 name: mylearn-zen
-description: Explicit-only first-principles learning skill ($mylearn-zen). Replaces textbook summaries with physical artifact anchoring, adversarial reduction against familiar tools, naive prototype re-invention, and production failure stress tests. Invoke only when explicitly named; use software-taste for code or schema refactoring reviews.
+description: Explicit-only first-principles learning skill ($mylearn-zen). Replaces textbook summaries with physical artifact anchoring, adversarial reduction against familiar tools, naive prototype re-invention, and production failure stress tests. Invoke only when explicitly named; use taste-zen for code or schema refactoring reviews.
 disable-model-invocation: true
 ---
 

@@ -1,4 +1,4 @@
-# Software Taste — Reference Corpus
+# Taste Zen References
 
 Distilled from primary sources. Agent should draw from these when asking questions or citing traditions during the Socratic workshop.
 

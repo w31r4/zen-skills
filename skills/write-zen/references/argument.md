@@ -10,7 +10,7 @@
 
 把最有力的异议写进来。用同样的标准比较重跑和保存进度。前者要多花多少时间，后者要保存什么、怎样知道这些进度还能用？如果每道题都很昂贵，恢复进度节省的成本足以抵消实现和维护的代价，就值得改变建议。
 
-有时异议会直接推翻前提。一封邮件已经发出，进程还没来得及记下结果就退出了。此时查不到结果也不能断定邮件没发。详见 [Pet 与 Cattle](../../software-taste/references/data-systems.md#pet-与-cattle)。
+有时异议会直接推翻前提。一封邮件已经发出，进程还没来得及记下结果就退出了。此时查不到结果也不能断定邮件没发。详见 [Pet 与 Cattle](../../taste-zen/references/data-systems.md#pet-与-cattle)。
 
 这个写法借鉴了 Kelvin Tran 的 [persuasive-technical-writing](https://gist.github.com/kelvin-tran/a76ff19a9f819f9ecc2794512ec01f1d)。结论需要哪些理由，就把那些理由讲够。同一层的理由应该回答同一个问题。读者正在比较恢复成本时，部署步骤可以另找地方放。
 
