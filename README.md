@@ -12,7 +12,7 @@
 | [`grilling`](./skills/grilling/SKILL.md) | 沿设计树前沿分轮拷问高返工结构决策（事实自查、推荐答案、收尾输出决策总结表） |
 | [`agents-md`](./skills/agents-md/SKILL.md) | 管理 `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`：改前亮出现状与减法核查、确认落盘、改后输出全文 |
 | [`software-taste`](./skills/software-taste/SKILL.md) | 审查表结构、状态所有权、生命周期、抽象深度与 Agent DSL，检查控制器如何让实际状态收敛到期望状态 |
-| [`abstract-like-zen`](./skills/abstract-like-zen/SKILL.md) | 从第一性原理收敛系统或模块的最小边界契约、职责所有权与生产不变量 |
+| [`abstract-like-zen`](./skills/abstract-like-zen/SKILL.md) | 站在当前系统的角度，讲清谁给谁什么、拿到结果后怎么做，再看遗漏了什么、还能删掉什么。见[评测平台等三个例子](./skills/abstract-like-zen/references/boundary-anti-patterns.md) |
 | [`trim-cn-tech-doc`](./skills/trim-cn-tech-doc/SKILL.md) | 逐节列出删减项和信息损失，确认后精简中文技术文档。用 [record_iteration.py](./skills/trim-cn-tech-doc/scripts/record_iteration.py) 去重记录已接受的改写，更新规则时核对[现有用例](./skills/trim-cn-tech-doc/evals/evals.json) |
 | [`plain-mr-summary`](./skills/plain-mr-summary/SKILL.md) | 用大白话总结 MR / PR / 分支改动与问题根因 |
 | [`retrospective-doc`](./skills/retrospective-doc/SKILL.md) | 把已完成的多阶段工程或长 PR 整理成保留取舍与演进脉络的复盘综述 |
