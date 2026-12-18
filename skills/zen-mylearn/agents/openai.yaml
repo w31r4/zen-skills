@@ -1,7 +1,0 @@
-interface:
-  display_name: "Zen MyLearn"
-  short_description: "First-principles reinvention learning via stress tests"
-  default_prompt: "Use $zen-mylearn to truly understand a system from first principles by re-inventing it under failure stress tests."
-
-policy:
-  allow_implicit_invocation: false

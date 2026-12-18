@@ -1,10 +1,10 @@
 ---
-name: zen-mylearn
-description: Explicit-only first-principles learning skill ($zen-mylearn). Replaces textbook summaries with physical artifact anchoring, adversarial reduction against familiar tools, naive prototype re-invention, and production failure stress tests. Invoke only when explicitly named; use software-taste for code or schema refactoring reviews.
+name: mylearn-zen
+description: Explicit-only first-principles learning skill ($mylearn-zen). Replaces textbook summaries with physical artifact anchoring, adversarial reduction against familiar tools, naive prototype re-invention, and production failure stress tests. Invoke only when explicitly named; use software-taste for code or schema refactoring reviews.
 disable-model-invocation: true
 ---
 
-# Zen MyLearn
+# MyLearn Zen
 
 通过「物理载体锚定 + 替代质疑 + 白纸再发明 + 故障压测」，带用户从零推演出陌生系统、中间件、协议或架构范式的真实边界，建立自己的系统理论（Peter Naur 的 Theory Building），取代“概念定义 + 特性清单”的百科灌输。
 

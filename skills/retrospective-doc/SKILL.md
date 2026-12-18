@@ -1,6 +1,6 @@
 ---
 name: retrospective-doc
-description: Write authoritative retrospective documentation for completed work — system designs, long-running PRs, multi-week features, incidents, refactors. Use whenever the user asks to "write up", "总结一下", "summarize / document / 复盘 / 整理一下" a project they have already finished or substantially completed, especially when there is existing source material (design docs, session rollouts, PR threads, chat logs) that needs to be turned into one coherent overview document. Use zen-write for new proposals and specs. Trigger when the user mentions writing a single overview document that should "replace the rest", or wants to capture "why we did X this way / what we tried first / what we rejected / what bugs forced this design".
+description: Write authoritative retrospective documentation for completed work — system designs, long-running PRs, multi-week features, incidents, refactors. Use whenever the user asks to "write up", "总结一下", "summarize / document / 复盘 / 整理一下" a project they have already finished or substantially completed, especially when there is existing source material (design docs, session rollouts, PR threads, chat logs) that needs to be turned into one coherent overview document. Use write-zen for new proposals and specs. Trigger when the user mentions writing a single overview document that should "replace the rest", or wants to capture "why we did X this way / what we tried first / what we rejected / what bugs forced this design".
 ---
 
 # Retrospective Doc
@@ -18,7 +18,7 @@ This skill exists because finished work has a story that is hard to recover afte
 - A subsystem has accumulated several design docs and the user says "write me a single overview".
 
 **Bad fits — use a different skill:**
-- The user is starting a new proposal / spec / RFC from scratch with no implementation yet → use **zen-write**.
+- The user is starting a new proposal / spec / RFC from scratch with no implementation yet → use **write-zen**.
 - The user just wants release notes for a version → use **release-notes**.
 - The user wants a flowchart of one specific code path with no narrative → use **code-flow-diagrams** directly.
 
@@ -98,7 +98,7 @@ Write the doc in one pass top-to-bottom. After each major section is drafted, do
 
 Then update the index README in the same directory so the new document is discoverable. Don't leave it stranded.
 
-For an optional independent reading, see [zen-write’s reader review](../zen-write/references/review.md). Give a fresh reader just the document and realistic questions. Use their answers to locate missing context or conflicting claims.
+For an optional independent reading, see [write-zen’s reader review](../write-zen/references/review.md). Give a fresh reader just the document and realistic questions. Use their answers to locate missing context or conflicting claims.
 
 ## Skeleton at a glance
 

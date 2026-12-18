@@ -1,5 +1,5 @@
 ---
-name: zen-trim-synthetic-2
+name: trim-zen-synthetic-2
 source: 合成案例
 ---
 

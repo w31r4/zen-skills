@@ -12,7 +12,7 @@
 
 有新例才调用[记录脚本](../scripts/record_iteration.py)。只存能说明问题的最小片段。来源用不含身份信息的简短描述。私人对话、秘密、完整文档、一次性要求和未经确认的替换都留在记录之外。
 
-在 `zen-trim` 目录运行。把占位项换成实际内容。
+在 `trim-zen` 目录运行。把占位项换成实际内容。
 
 ```bash
 python3 scripts/record_iteration.py \
@@ -32,7 +32,7 @@ python3 scripts/record_iteration.py \
 | `false-positive` | 把范围、失败条件或作者本意误删、改错 |
 | `wording` | 其他已确认的措辞或段落偏好 |
 
-新记录默认写入 `~/.platform/state/zen-trim/self-iteration.jsonl`。若新文件不存在、旧版的 `~/.platform/state/trim-cn-tech-doc/self-iteration.jsonl` 还在，脚本沿用旧文件，保留原有去重记录。两处都存在时只使用新文件。
+脚本在 `~/.platform/state/` 下依次查找 `trim-zen`、`zen-trim` 和 `trim-cn-tech-doc` 目录里的 `self-iteration.jsonl`。找到第一份就沿用它，避免重复记录。都找不到时，在 `trim-zen` 下新建日志。
 
 记录初始状态为 `candidate`。`[category, before, after]` 按紧凑 UTF-8 JSON 数组计算 SHA-256 指纹，相同改写只记一次。误删后恢复原文时，`before` 填被否决的改写，`after` 填用户决定保留的原话。
 

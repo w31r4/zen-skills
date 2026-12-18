@@ -1,5 +1,5 @@
 ---
-name: zen-trim-real-1
+name: trim-zen-real-1
 source: 用户提供，sandbox prompt parity 实施记录
 ---
 

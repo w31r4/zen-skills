@@ -1,5 +1,5 @@
 ---
-name: zen-trim-report-padding-6
+name: trim-zen-report-padding-6
 source: 合成审计案例
 ---
 

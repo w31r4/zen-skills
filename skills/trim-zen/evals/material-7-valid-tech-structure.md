@@ -1,5 +1,5 @@
 ---
-name: zen-trim-valid-structure-7
+name: trim-zen-valid-structure-7
 source: 合成协议案例
 ---
 
