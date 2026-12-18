@@ -1,15 +1,6 @@
 ---
-name: trim-cn-tech-doc-report-padding-6
+name: zen-trim-report-padding-6
 source: 合成审计案例
-ai_disease_level: high
-notable_patterns:
-  - 翻案动作
-  - 重复限制
-  - 空转报告路标
-  - 推论复述
-  - 模糊成效掩盖具体数字
-  - 正文破折号
-target_outcome: 保留审计口径和技术事实，删除重复推论与空转衔接
 ---
 
 # 任务执行审计

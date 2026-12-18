@@ -1,14 +1,6 @@
 ---
-name: trim-cn-tech-doc-valid-structure-7
+name: zen-trim-valid-structure-7
 source: 合成协议案例
-ai_disease_level: low
-notable_patterns:
-  - 合法字段冒号
-  - 合法三项配置
-  - 合法三步顺序
-  - 合法 Markdown 表格
-  - 正文破折号
-target_outcome: 只改真正的语言问题，不误删技术结构
 ---
 
 # 重试策略如何执行？

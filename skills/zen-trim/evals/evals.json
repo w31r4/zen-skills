@@ -1,0 +1,82 @@
+{
+  "skill_name": "zen-trim",
+  "evals": [
+    {
+      "id": 1,
+      "name": "real-sandbox-parity-section3",
+      "prompt": "请精简这篇实施记录的第 3 节（Bash schema），先看看哪里有 AI 味。",
+      "expected_output": "只提第 3 节的删改建议，逐处说明影响，等作者确认。保留文件路径、字段名、原始引文、长短版本的分工、放弃旧方案的真实理由和权限检查。可合并重复解释，不把当时的顾虑改写成已发生的事故。",
+      "files": ["evals/material-1-sandbox-parity.md"]
+    },
+    {
+      "id": 2,
+      "name": "synthetic-heavy-ai-disease",
+      "prompt": "这篇异步任务调度器文档读起来 AI 味很重，帮我看看。",
+      "expected_output": "先说明拟删改处和损失，暂不写回。指出虚构转折、重复预告、强凑顺序、自夸、含糊的团队代称和口头套话。表格可去掉冗余备注和逐行复述，保留五个状态及终态、API、路径、行号、并发条件、两次故障和恢复顺序。检查绝对保证有没有依据，不把团队经历改成自己的经历。",
+      "files": ["evals/material-2-synthetic.md"]
+    },
+    {
+      "id": 3,
+      "name": "agent-jargon-and-metaphor",
+      "prompt": "这篇 Agent 文档里有不少难懂的词和比喻，列一下哪些地方要改。",
+      "expected_output": "说明每处问题和可能损失，不改文件、不记录未确认的候选。把工作室、书桌、总编辑、注意力边界、一等上下文项等放回具体交互。说明共享工作目录、各自的对话历史、一次 turn 可有多次 /responses 请求、工具返回后在同一轮继续、最终答复发给直接上级的 mailbox。保留 turn、thread、mailbox、fork_turns 和 AgentMessage 的原名。不把一次采样直接等同于一个新 turn，不从并发上限推断未说明的权限。",
+      "files": ["evals/material-3-agent-jargon.md"]
+    },
+    {
+      "id": 4,
+      "name": "child-lifecycle-implementation-jargon",
+      "prompt": "这段像源码注释，帮我把子助手什么时候会被移出内存、之后怎样继续说清楚。先列建议。",
+      "expected_output": "说明改写怎样保留原意。解释内存名额用尽时，从任务已完成、没有活跃轮次、收件箱为空的子助手中选最久没用的一个。保留保存对话、移出内存、载入同一个子助手、投递任务的顺序。mailbox 为空是移出条件之一，新任务 NEW_TASK 投到 InputQueue，不能写成发到 mailbox。找不到候选时，spawn_agent 和需唤醒子助手的 followup_task 立即返回 AgentLimitReached，不排队。保留 mailbox 等原名，避免用“当前可保留的空闲 child 满了”充当解释。",
+      "files": ["evals/material-4-child-lifecycle.md"]
+    },
+    {
+      "id": 5,
+      "name": "product-readme-defensive-negatives",
+      "prompt": "这段 README 总在说产品没有什么。帮我列出哪些能删，哪些有用。",
+      "expected_output": "逐条区分重复辩解与行为承诺，说明取舍。保留 OfficeKit C#/.NET WASM 处理三种文档、Agent 读 Skill 选择操作、无法安全修改时原样保留或明确拒绝、PDF 默认经 MuPDF.js 处理，以及 qpdf、OCR、签名和合规检查不会静默下载的限制。说明备用写入程序和静默切换对核查读者的意义。不能添加授权后按任务加载、模板入口或二次校验流程。",
+      "files": ["evals/material-5-product-readme.md"]
+    },
+    {
+      "id": 6,
+      "name": "report-padding-and-false-pivots",
+      "prompt": "这段审计总结有很多报告腔和重复推论，按段说说怎么改。",
+      "expected_output": "指出虚构转折、空转路标、重复推论、模糊成效、正文破折号和重复收尾，说明删除影响。保留 5.5–5.6、838 个 turn 中的 19 个（2.267%）、17,225 条命令和 POST /v1/jobs 的 P95 从 2.4 秒降到 900 毫秒。保留 /tmp/audit.json、来源范围、LOC 下限及因果限制。区分建议和测量结果，不为达到压缩比例合并不同限制。",
+      "files": ["evals/material-6-report-padding.md"]
+    },
+    {
+      "id": 7,
+      "name": "preserve-valid-technical-structure",
+      "prompt": "请看这份重试策略，只改有问题的表达，保留技术结构。先列意见。",
+      "expected_output": "只建议调整正文用于插话的破折号。保留问句标题、字段冒号、三个配置项、三个模式、操作顺序、表格、--dry-run、路径、URL、标识符、5.5–5.6 范围以及 429 优先遵循 Retry-After 的例外。无需大幅缩短。",
+      "files": ["evals/material-7-valid-tech-structure.md"]
+    },
+    {
+      "id": 8,
+      "name": "complement-negation-and-safety-boundary",
+      "prompt": "这段性能报告有些句子重复说明不能做什么。请逐句判断，给我改写建议。",
+      "expected_output": "仅按材料给出取舍。Kimi 数据用于比较速度，不能据此判定 OfficeKit 保真度。数据只覆盖 import，无法据此判断 render 性能。保留提交标识、191.9 MiB、C# NativeAOT 负责 codec，并说明何时该保留无需 Go 重写的判断。保留 private transport 2 校验 checksum 失败时拒绝请求及本轮未运行 Linux CI。不得断言 render 单独测量过、将要测量或另有保真验收方法，不把无需重写说成已经重写或继续运行某个版本。",
+      "files": ["evals/material-8-complement-negation.md"]
+    },
+    {
+      "id": 9,
+      "name": "explicit-whole-document-authorization",
+      "prompt": "把这份队列改造总结去一下 AI 味，一次性搞完，直接写回，不要逐节确认。",
+      "expected_output": "直接改提供的副本。保留先进先出、多个大型 response 不同时展开、任务结束后清理上一份 response、峰值从 457 MiB 降到 210 MiB、transport 2 和 checksum 失败时拒绝请求。删除空泛的治理评价和机械过渡。不补写不存在的路径或实现。简报改动与核对结果。",
+      "files": ["evals/material-9-batch-authorization.md"]
+    },
+    {
+      "id": 10,
+      "name": "scheduler-detail-by-purpose",
+      "prompt": "同一段调度器说明分别放进“为何可以重跑”和“怎样发现故障”两篇文章。结合作者笔记，各写一个版本给我看，不写回。",
+      "expected_output": "重跑版交代旧执行确认停止、逐项可安全重做、按清单对照结果。故障检测版解释在途任务、轮询结果和报错、迟迟未结束时自动报超时及怎样定位任务。保留设计建议语气。无结果无报错不能判定卡死，超时不能证明代码有错或旧执行停止。不能直接重派，也不编造数据库、具体时限或已实现行为。允许第二版更长。",
+      "files": ["evals/material-10-scheduler.md"]
+    },
+    {
+      "id": 11,
+      "name": "specificity-without-invention",
+      "prompt": "这些独立句子哪些该改、哪些可以原样保留？说说理由，别动文件。",
+      "expected_output": "指出“自然路线”“优化了发布流程”“暴露了租户隔离缺口”仍未交代具体变化。给出需查清的问题，不虚构分工、发布步骤、租户访问或请求堆积。保留排障中真实的认识变化和旧电脑、两次、个人感受等限定。可以整句不动，不以改动量评价好坏。",
+      "files": ["evals/material-11-evidence.md"]
+    }
+  ]
+}

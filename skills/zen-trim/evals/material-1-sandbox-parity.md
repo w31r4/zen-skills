@@ -1,16 +1,6 @@
 ---
-name: trim-cn-tech-doc-real-1
+name: zen-trim-real-1
 source: 用户提供，sandbox prompt parity 实施记录
-size: ~1500 字符
-ai_disease_level: medium
-notable_patterns:
-  - 第三人称作者代称（"为何曾考虑保留 目标平台 长版本"）
-  - 元描述（"逐字版本里保留... 的原因是"）
-  - 三连否定论证（"这个理由不成立"）
-  - 大段 bullet 可压缩
-  - 已有第一人称使用，路径引用规范
-  - 表格使用合理
-target_outcome: 字数明显下降，事实/路径/Mermaid 不动，去掉 3 处 AI 句法病
 ---
 
 Claude Code Sandbox Prompt Parity 与 目标平台 实施记录

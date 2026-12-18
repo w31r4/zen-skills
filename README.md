@@ -14,7 +14,7 @@
 | [`software-taste`](./skills/software-taste/SKILL.md) | 结合真实代码和反例检验双方的设计判断，按需查阅[八类设计资料](./skills/software-taste/REFERENCES.md)。[Pet 与 Cattle](./skills/software-taste/references/data-systems.md#pet-与-cattle) 讨论哪些任务可以重跑、哪些事实必须保留 |
 | [`abstract-like-zen`](./skills/abstract-like-zen/SKILL.md) | 站在当前系统的角度，讲清谁给谁什么、拿到结果后怎么做，再看遗漏了什么、还能删掉什么。[案例](./skills/abstract-like-zen/references/boundary-anti-patterns.md)讲评测平台、取消转码和审批回执中的设计取舍 |
 | [`zen-write`](./skills/zen-write/SKILL.md) | 写出读者一遍就能看懂的文章和技术文档。判断主旨、结构和详略，按需参考[共同写作](./skills/zen-write/references/coauthoring.md)和[独立读者检验](./skills/zen-write/references/review.md) |
-| [`trim-cn-tech-doc`](./skills/trim-cn-tech-doc/SKILL.md) | 逐节列出删减项和信息损失，确认后精简中文技术文档。用 [record_iteration.py](./skills/trim-cn-tech-doc/scripts/record_iteration.py) 去重记录已接受的改写，更新规则时核对[现有用例](./skills/trim-cn-tech-doc/evals/evals.json) |
+| [`zen-trim`](./skills/zen-trim/SKILL.md) | 按用户积累的表达偏好精修中文技术文档。[调度器案例](./skills/zen-trim/references/concrete-writing.md)讲怎样决定详略，[误改反例](./skills/zen-trim/references/false-positives.md)讲如何保留原意。用[记录脚本](./skills/zen-trim/scripts/record_iteration.py)积累已认可的改写，更新规则时核对[评测用例](./skills/zen-trim/evals/evals.json) |
 | [`plain-mr-summary`](./skills/plain-mr-summary/SKILL.md) | 用大白话总结 MR / PR / 分支改动与问题根因 |
 | [`retrospective-doc`](./skills/retrospective-doc/SKILL.md) | 把已完成的多阶段工程或长 PR 整理成保留取舍与演进脉络的复盘综述 |
 | [`code-flow-diagrams`](./skills/code-flow-diagrams/SKILL.md) | 基于源码绘制 Mermaid 架构、状态机、权限与多文件调用流程图并附简明说明，用 [validate_mermaid.py](./skills/code-flow-diagrams/scripts/validate_mermaid.py) 逐图渲染并检查换行 |

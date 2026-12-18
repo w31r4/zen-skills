@@ -19,6 +19,7 @@ def main():
             "abstract-noun",
             "abstraction-level",
             "false-positive",
+            "wording",
         ),
     )
     for field in ("source", "before", "after", "evidence"):
@@ -33,7 +34,11 @@ def main():
         separators=(",", ":"),
     )
     fingerprint = hashlib.sha256(key.encode("utf-8")).hexdigest()
-    path = Path.home() / ".platform/state/trim-cn-tech-doc/self-iteration.jsonl"
+    state = Path.home() / ".platform/state"
+    path = state / "zen-trim/self-iteration.jsonl"
+    legacy = state / "trim-cn-tech-doc/self-iteration.jsonl"
+    if not path.exists() and legacy.is_file():
+        path = legacy
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with path.open("a+", encoding="utf-8") as log:
         log.seek(0)
