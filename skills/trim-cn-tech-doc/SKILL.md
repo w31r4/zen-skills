@@ -8,7 +8,7 @@ description: 精简已有中文技术文档，删除 AI 腔、英文直译、术
 
 ## Routing
 
-- 还没动笔的全新提案/spec → `doc-coauthoring`
+- 从零起草提案、规格，或重新梳理文章主线和详略 → `zen-write`
 - 把散落的设计稿/PR/chat log 整合成一篇全新综述 → `retrospective-doc`
 - 写发布说明 → `release-notes`
 
