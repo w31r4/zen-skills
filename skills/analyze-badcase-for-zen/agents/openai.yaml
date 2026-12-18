@@ -1,0 +1,4 @@
+interface:
+  display_name: "理解失败"
+  short_description: "从执行记录还原当时的选择，复核失败原因、判分和改进建议"
+  default_prompt: "用 $analyze-badcase-for-zen 复盘这次失败，结合当时能获得的信息，指出哪些证据支持或可能推翻我们的判断。"
