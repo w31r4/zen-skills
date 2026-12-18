@@ -13,8 +13,10 @@
 
 ## 记录候选
 
+在 `trim-cn-tech-doc` 技能目录下运行。
+
 ```bash
-python3 本地路径 \
+python3 scripts/record_iteration.py \
   --source "<document or conversation>" \
   --category "<translated-term|metaphor|abstract-noun|abstraction-level|false-positive>" \
   --before "<minimal original phrase>" \
@@ -28,7 +30,7 @@ python3 本地路径 \
 ~/.platform/state/trim-cn-tech-doc/self-iteration.jsonl
 ```
 
-记录是 append-only，使用 `category + before + after` 的 SHA-256 fingerprint 去重，初始状态固定为 `candidate`。
+脚本只追加新记录，初始状态为 `candidate`。它将 `[category, before, after]` 编码为紧凑的 UTF-8 JSON 数组，计算 SHA-256 指纹。相同改写只记录一次。
 
 ## 晋升为规则或 eval
 

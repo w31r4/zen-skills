@@ -13,11 +13,11 @@
 | [`agents-md`](./skills/agents-md/SKILL.md) | 管理 `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`：改前亮出现状与减法核查、确认落盘、改后输出全文 |
 | [`software-taste`](./skills/software-taste/SKILL.md) | 苏格拉底式软件品味工作坊：围绕表结构、状态所有权、生命周期、抽象深度与 Agent DSL 展开设计审查 |
 | [`abstract-like-zen`](./skills/abstract-like-zen/SKILL.md) | 从第一性原理收敛系统或模块的最小边界契约、职责所有权与生产不变量 |
-| [`trim-cn-tech-doc`](./skills/trim-cn-tech-doc/SKILL.md) | 逐节精简已有中文技术文档，先列删减清单与信息损失，确认后再重写落盘 |
+| [`trim-cn-tech-doc`](./skills/trim-cn-tech-doc/SKILL.md) | 逐节列出删减项和信息损失，确认后精简中文技术文档，用 [record_iteration.py](./skills/trim-cn-tech-doc/scripts/record_iteration.py) 去重记录已接受的改写 |
 | [`plain-mr-summary`](./skills/plain-mr-summary/SKILL.md) | 用大白话总结 MR / PR / 分支改动与问题根因 |
 | [`retrospective-doc`](./skills/retrospective-doc/SKILL.md) | 把已完成的多阶段工程或长 PR 整理成保留取舍与演进脉络的复盘综述 |
 | [`doc-coauthoring`](./skills/doc-coauthoring/SKILL.md) | 分阶段协作起草提案、技术规格与决策文档 |
-| [`code-flow-diagrams`](./skills/code-flow-diagrams/SKILL.md) | 基于真实源码生成 Mermaid 架构、状态机、权限与多文件调用流程图及简明说明 |
+| [`code-flow-diagrams`](./skills/code-flow-diagrams/SKILL.md) | 基于源码绘制 Mermaid 架构、状态机、权限与多文件调用流程图并附简明说明，用 [validate_mermaid.py](./skills/code-flow-diagrams/scripts/validate_mermaid.py) 逐图渲染并检查换行 |
 | [`write-like-me`](./skills/write-like-me/SKILL.md) | 检索用户历史写作样本以对齐表达风格 |
 | [`dotfile-alchemist`](./skills/dotfile-alchemist/SKILL.md) | 在 macOS 上恢复、适配并验证 `dotm` 管理的 dotfiles 环境 |
 
