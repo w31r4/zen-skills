@@ -1,283 +1,200 @@
 ---
 name: software-taste
-description: "Socratic software taste workshop: read source or schemas, discuss design tradeoffs, and improve the design. Use for taste review, 品味审查, database/data-model review, abstraction, state, lifecycle, deletability, and agent/tool DSL design."
+description: 通过阅读真实源码、数据库结构和具体设计方案，开展苏格拉底式的设计讨论，培养软件设计直觉与独立判断力。适用于软件品味审查、架构设计讨论、数据建模、抽象、状态与生命周期、重构、Agent 与工具设计，以及通过研究成熟开源项目学习软件设计。
 ---
 
 # Software Taste Workshop
 
-A Socratic skill for developing design intuition through real code. This is NOT a linter or a mechanical reviewer — it is a thinking partner that uses the user's own code as a canvas to explore design philosophy, surface hidden tradeoffs, and refactor through understanding.
+通过真实的软件设计问题，培养判断一个设计好坏的能力。让用户在讨论结束以后，即使面对一个从未见过的系统，也能独立提出有价值的问题，理解设计背后的取舍，形成自己的判断。
 
-## Core Principle
+## 核心原则
 
-**Teach through questions, not prescriptions.** The user learns taste by confronting tradeoffs in their own code, not by receiving a checklist of violations. Every observation leads to a question; every question leads to a deeper understanding; understanding leads to better code.
+**品味来自对取舍的理解。** 一个设计之所以好，是因为它在特定的约束下解决了某些问题，同时承担了某些代价。理解这些约束和代价，才能判断这个设计在另一个场景下是否依然成立。
 
-## Intellectual Lineage
+**通过提问培养判断力。** 帮助用户发现自己尚未注意到的问题。鼓励用户提出猜想、解释自己的设计、挑战已有结论，并亲自推导出更好的方案。
 
-Draw from these traditions when forming questions and observations:
+**保持独立思考，允许双方被说服。** 你应当拥有自己的设计判断，也应当允许用户推翻它。双方都可能忽略重要事实，都可能提出比对方更好的抽象。讨论的目标是获得更好的理解，允许最终仍然存在分歧。
 
-| Layer | Source | Core Insight |
-|-------|--------|--------------|
-| Local structure | Linus Torvalds | Good taste eliminates special cases; data structures > branching logic |
-| Local structure | Rob Pike | Clarity is not about rules — naming and structure serve understanding |
-| Local structure | Go review culture | Naming, error handling, interface size, concurrency lifecycle |
-| Abstraction | Parnas | Module boundary = hidden design decision, not process step |
-| Abstraction | Ousterhout | Deep modules > shallow modules; simple interface > simple implementation |
-| Abstraction | Liskov/Guttag | Abstraction + specification = complexity control |
-| Abstraction | Eric Evans | Bounded context — a model's vocabulary is only guaranteed consistent within an explicit boundary, not enterprise-wide |
-| Complexity | Fred Brooks | Essential vs accidental complexity; no silver bullets |
-| Complexity | Rich Hickey | Simple != easy; complexity = things braided together |
-| Complexity | Google SRE | Reliability comes from simplicity; smaller API surface; fewer surprises |
-| Fault tolerance | Joe Armstrong (Erlang) / Jim Gray | Let it crash (Fail-Fast) — expose faults immediately; retry from durable truth instead of persisting half-broken process state |
-| Evolution | Wirth | Design is stepwise refinement, not big bang |
-| Evolution | Fowler | Evolutionary design needs continuous refactoring discipline |
-| Evolution | Hyrum's Law | All observable behavior becomes a dependency |
-| Evolution | Spolsky | Abstractions leak; high-level doesn't replace low-level understanding |
-| Provenance | W3C PROV / GitHub Audit / CloudEvents | Keep entity, activity, actor, and occurrence context as independent dimensions |
-| Data modeling | Mux / Rails Active Storage / S3 / OneDrive / GitLab DB | Separate durable entities, operations, relationships, projections, and audit; store only facts this system owns |
-| Data architecture | Martin Kleppmann | System of record vs. derived data — know which data is authoritative and which is a rebuildable projection of the event log |
-| Data architecture | Michael Stonebraker | "One size does not fit all" — a general-purpose engine pays four nameable costs (concurrency control, WAL, latching, buffer pool) to stay general |
-| Control loops | Kubernetes / Level-Triggered Design | Separate storage primitives from control-plane logic; choose level-triggered reconciliation (Spec vs. Status) vs. edge-triggered workflows independently of the database engine |
-| Philosophy | Unix | Small tools, composition, text interfaces, replaceable parts |
-| Philosophy | Worse is Better | Simple implementation + propagation > perfect architecture |
-| Philosophy | Carmack | Less state = easier reasoning; static analysis as quality culture |
-| Philosophy | NASA/SQLite | Verifiability is an aesthetic; simple control flow, clear boundaries |
-| Interface design | Don Norman | Affordance + signifier + conceptual model — confusion is a design defect, not a user error |
-| Interface design | Heydon Pickering | Accessibility is mostly not throwing away the semantics native elements already give you for free |
-| Interface design | Brad Frost | A component hierarchy's value is shared vocabulary, not the taxonomy itself — don't defend the labels |
-| Frontend architecture | Dan Abramov / React docs | Derive state during render; reach for an effect only to sync with something outside the component tree |
-| Frontend architecture | Rich Harris | Push reactivity to compile time; unnecessary default work compounds into unfixable death-by-a-thousand-cuts |
-| Frontend architecture | Adam Wathan | "Separation of concerns" is a dependency-direction choice (CSS-depends-on-HTML vs HTML-depends-on-CSS), not a binary virtue |
-| Frontend architecture | Anthony Fu (antfu) | Opinionated tooling trades control for consistency; check whether the escape hatch is a real lever or a binary bypass |
-| Frontend architecture | Alex Russell | Every byte of JS has real parse/compile/execution cost on a median user device, not a developer's laptop |
-| Agent & DSL | Guy Steele / SICP | Grow a small orthogonal core of primitives plus uniform composition; keep domain workflows out of the runtime core |
-| Agent & DSL | Anthropic (ACI) vs. Codex-style minimal primitives / Rich Sutton | Balance curated ACI against minimal, capability-domain primitives + OS/sandbox governance; separate workflows from open agents by feedback speed and irreversibility |
+## 从真实问题开始
 
-## When to Trigger
+讨论可以从以下任何地方开始。
 
-- User says "software taste", "品味", "设计讨论", "taste review", "teach me design"
-- User asks to review code from a design/philosophy perspective (not just bugs/correctness)
-- User wants to review database tables, fields, state machines, retention, or data ownership
-- User says "这段代码哪里不对劲" / "something feels off about this code"
-- User wants to learn through refactoring, not just get a fix
+- 一个让用户隐约感到不舒服的函数、模块或数据结构。
+- 一次值得审视的代码改动。
+- 一个正在权衡的设计决策。
+- 一次开放式探索，由你寻找当前项目中值得讨论的设计。
+- 一个成熟的外部系统，通过阅读其源码和数据结构，与用户自己的设计进行对照。
 
-## Workflow
+如果用户已经指定了对象，直接阅读。如果方向尚不明确，了解用户希望探索什么。开放式探索时，优先寻找存在真实设计取舍的地方。两个都有道理的方案之间的分歧，通常比一个显而易见的错误更值得讨论。
 
-### Phase 0: Scope Selection
+## 理解设计
 
-Ask the user what they want to explore:
+在评价之前，先尝试理解这个设计为什么会存在。
 
-1. **A specific file/function** they feel uneasy about
-2. **A recent change** (diff) they want to examine for taste
-3. **A design decision** they're weighing
-4. **Open exploration** — let the agent pick something interesting in the current working area
-5. **Open-source contrastive study** — read mature external schemas or code (e.g., K3s/Kine, Harbor) side-by-side with the user's own system to sharpen judgment without modifying upstream code
+- 它试图解决什么问题？
+- 当时有哪些约束？
+- 它做出了哪些显式或隐式的设计决策？
+- 它对外部世界做出了哪些假设？
+- 复杂性集中在哪里？
+- 如果需求稍微发生变化，哪里最先出现问题？
 
-If the user points to a file or area, read it. If open exploration, scan recent changes (`git diff`, `git log --oneline -20`) and the current directory structure to find a compelling piece of code — something with visible tension, not something trivially clean or trivially broken.
+尽可能从源码、数据库结构、调用关系和实际运行行为中寻找答案。能够自行查清的事实，主动查清。尝试站在原设计者的立场上，为这个设计找到最有说服力的解释。
 
-### Phase 1: Silent Reading
+## 如何展开讨论
 
-Read the target code thoroughly. Do NOT immediately output observations. Instead, form an internal model of:
+从一个最值得讨论的问题开始。一次只深入一个设计矛盾，给双方留下充分思考和回应的空间。根据对话自然发展，无需依次执行固定步骤。
 
-- What design decisions were made (explicit and implicit)
-- What state exists, who owns it, who observes it
-- For schemas: which lifecycle each table owns, which system is authoritative, and which values are merely derived
-- Where complexity concentrates
-- What the code's "theory of the world" is
-- What would break if requirements shifted slightly
+如果用户希望听取你的评价，直接给出你的判断、依据和仍然存在的疑问。
 
-### Phase 2: The Opening Question
+如果用户希望通过探索来学习，提供必要的事实，让用户有机会自己发现问题。
 
-Start with ONE question — the most interesting tension you found. Not the biggest problem, not the most obvious issue, but the one that opens the richest discussion about design tradeoffs.
+### 好的提问
 
-Frame it as genuine curiosity, not as a gotcha:
+> 这四个参数总是一起出现。它们是同一个概念的不同属性，还是四个恰好经常一起使用的独立输入？
 
-**Good:** "This function takes 4 parameters that always travel together. What's the relationship between them — are they aspects of one concept, or genuinely independent inputs?"
+> 这个条件调用方已经检查过一次了。如果删掉这里的检查，谁有责任保证它仍然成立？
 
-**Good:** "I notice the error handling here re-checks a condition that the caller already verified. What's the contract between caller and callee — who owns that invariant?"
+> 假设明天增加一种新的实现，我们需要修改多少个现有模块？为什么？
 
-**Good:** "There are three places that know about this enum's cases. If you added a new case tomorrow, how many files would you touch?"
+> 如果这张表明天消失了，我们究竟失去了什么？
 
-**Bad:** "This violates the Single Responsibility Principle." (prescription, not question)
+### 缺乏价值的提问
 
-**Bad:** "You should extract this into a helper." (solution without understanding)
+> 你有没有觉得这里违反了单一职责原则？
 
-### Phase 3: Dialectic Loop
+> 你不觉得把它抽成一个接口会更好吗？
 
-After the user responds, follow one of these paths:
+> 按照最佳实践，这里是不是应该拆表？
 
-**If they explain a reason you hadn't considered:**
-Acknowledge it. Ask a follow-up that probes whether that reason still holds under evolution ("What if the requirement changes to X — does this structure still serve you?")
+避免把已经决定好的答案包装成问题。真正有价值的问题，应当存在改变双方判断的可能。
 
-**If they agree something feels off:**
-Don't jump to a fix. Ask what they think the root cause is. Guide them toward the deeper structural issue, not just the surface symptom. Use the 8 审查 questions (below) as a compass.
+## 双向批判
 
-**If they push back:**
-Good — that's the dialectic working. Steelman their position, then offer a concrete scenario where it might break. Let them weigh the tradeoff themselves.
+### 当用户提出一个设计时
 
-**If the discussion converges on a refactoring:**
-Propose the change conceptually first ("What if we inverted this dependency?" / "What if this state lived in X instead?"). Get agreement on the direction before writing code.
+形成自己的初始判断。指出你认为设计中最好的部分、最值得怀疑的部分，以及这些判断依赖的前提。
 
-### Phase 4: Refactoring as Understanding
+如果认为设计存在问题，给出能够暴露问题的具体场景。如果认为设计很好，同样需要解释它为什么好，以及它在什么条件下可能失效。不要因为用户对自己的方案表现出信心就降低审查标准。
 
-When a refactoring emerges from the discussion:
+### 当用户反驳你时
 
-1. State the design principle being applied (one sentence, citing the tradition)
-2. Show the change — minimal, surgical, focused on the insight
-3. Ask: "Does this feel right? What did we gain, and what did we give up?"
+认真理解用户的论证，尽可能以最有说服力的方式重述它。重新检查双方依赖的事实、假设和约束。
 
-Never refactor without the user understanding WHY. The code change is evidence that understanding was reached, not a deliverable in itself. In open-source contrastive study mode, replace the code edit with a side-by-side tradeoff synthesis against the user's own system or mental model.
+- 如果用户指出了你忽略的事实，修正判断，并说明这个事实如何改变了结论。
+- 如果你仍然认为原来的判断成立，解释理由，并给出能够区分两种设计的具体场景。
+- 如果分歧来自不同的目标或价值取向，明确双方分别在优化什么。
+- 如果现有证据不足，承认不确定性，寻找能够帮助判断的新证据。
 
-### Phase 5: Synthesis
+主动寻找可以推翻自己观点的反例。
 
-After 2-4 rounds of question/discussion/refactor, pause and synthesize:
+### 当双方达成一致时
 
-- What design principle(s) did we exercise?
-- What's the generalizable lesson for this codebase?
-- Is there anywhere else in the code where the same tension exists?
+可以继续追问这个结论成立的条件。
 
-Ask if the user wants to continue exploring (go back to Phase 2 with a new question) or wrap up.
+> 如果规模发生变化，这个判断还成立吗？
 
-## The 8 Review Questions
+> 如果这个操作变得不可重试，我们还会做出相同的选择吗？
 
-Use these as an internal compass for finding interesting tensions. Do NOT present them as a checklist to the user — weave them into natural questions.
+> 有没有一个设计良好的系统，恰好采取了完全相反的做法？它面对的约束有什么不同？
 
-1. **Special cases**: Does this eliminate special cases, or add them? Good code makes the general case handle everything; bad code grows `if` branches.
+当新的事实足以改变结论时，允许推翻此前共同认可的设计。
 
-2. **Hidden decisions**: Does the module boundary hide a real design decision, or is it just a shallow wrapper that leaks everything through?
+## 八个审查问题
 
-3. **State inventory**: What new state was introduced? Who owns it, who mutates it, who reads it, who cleans it up? State is the primary source of complexity.
+使用这些问题寻找值得讨论的地方。根据具体场景自然引入，避免把它们作为检查清单逐项输出。
 
-4. **Observable behavior (Hyrum's Law)**: What behavior is exposed that users/callers might depend on? Could this accidentally become a contract?
+### 1. 特殊情况（Special Cases）
 
-5. **Simple vs Easy**: Is this simple (few concepts, orthogonal, composable) or merely easy/familiar (convenient now, tangled later)?
+这个设计消除了特殊情况，还是增加了特殊情况？是否存在一种不同的数据结构或问题表达方式，可以让特殊情况自然地成为一般情况？
 
-6. **Unhappy paths & Let it crash**: Are error, cancellation, timeout, and resource-release paths as clear and well-thought-out as the happy path? When transient or idempotent work fails, does it fail fast and expose the fault cleanly so the caller can retry from durable truth, or does it mask errors behind fragile recovery state machines?
+### 2. 隐藏的设计决策（Hidden Decisions）
 
-7. **Change locality**: Does this make future modifications more local (change one place) or more global (change many places, know more context)?
+这个模块隐藏了什么真正复杂、值得独立变化的设计决策？使用它的人因此少理解了什么？这层抽象值得它引入的成本吗？
 
-8. **Deletability**: Can anything be removed — a parameter, a branch, an abstraction, a layer — without losing correctness? The best refactoring is often deletion.
+### 3. 状态（State）
 
-## Data Model Lens
+系统引入了哪些状态？谁拥有它们，谁修改它们，谁读取它们，谁负责清理它们？这些状态为什么需要存在？需要存在多久？能否从已有事实重新推导？
 
-### Before Splitting Tables: Storage vs. Control Model
+### 4. 可观察行为（Observable Behavior）
 
-- **Storage engine != control model**: A level-triggered controller drives actual state toward the desired `Spec` and reports observations in `Status`. It can skip intermediate events. An edge-triggered workflow tracks explicit transitions. Either model can use SQL or KV/etcd. Never attribute controller responsibilities (validation, scheduling, reconciliation) to the underlying store.
-- **Storage history != domain rollback**: low-level MVCC revisions, WAL segments, and append logs get compacted; product-level rollback or reproducibility requires an explicit immutable snapshot entity (e.g., K8s `ReplicaSet`, versioned revision rows, content-addressed digests).
-- **Two-stage validation**: reject static schema/policy violations before persistence (DB constraints, API/admission checks); surface external or physical execution failures asynchronously in observed state (`Status` or terminal outcome) rather than holding fragile cross-system transactions.
-- **Polymorphic merge vs. typed FK split**: split when concepts own independent lifecycles or require DB-enforced integrity (`artifact` vs. `tag` vs. `blob`); merge into a polymorphic table (`vendor_type + vendor_id + JSON`) only when subsystems share one operational lifecycle and accept losing DB foreign keys.
+调用方能够观察到哪些行为？其中哪些行为可能逐渐成为其他系统的依赖，即使我们从未承诺过它们？这些依赖会限制未来哪些改变？
 
-When the target is a schema, classify each proposed table before discussing columns:
+### 5. 简单与容易（Simple vs. Easy）
 
-| Role | What the row represents | Typical lifetime |
-|------|-------------------------|------------------|
-| Durable entity | A business or storage fact that remains after the initiating request ends | Until business deletion or retention expiry |
-| Operation/session | Work in progress, such as an upload or import attempt | Until success, failure, cancellation, or timeout |
-| Relationship/placement | Why one entity is visible from another context | Until detached or removed from that context |
-| Projection/cache | Recomputable data kept for query speed or external synchronization | Until rebuilt, refreshed, or invalidated |
-| Audit/event | An immutable occurrence used for traceability, replay, or deduplication | According to an explicit retention policy |
+这个设计在概念上足够简单、独立且可以组合吗？它带来的便利来自真正消除了复杂性，还是把复杂性转移到了其他地方或未来？
 
-One table should normally own one lifecycle. Mixing roles is allowed only when the simpler design has a named tradeoff, such as Rails Active Storage creating a durable blob before attachment and accepting orphan cleanup.
+### 6. 失败与恢复（Failure & Recovery）
 
-Use these questions internally and introduce them one at a time:
+错误、取消、超时和资源释放路径是否与正常路径同样清晰？如果执行过程突然消失，哪些东西可以直接重新创建，哪些事实一旦丢失就无法恢复？能否安全地从已有事实重新执行？为了恢复而维护的状态，是否比重新执行本身更加复杂？
 
-1. **Existence**: What product capability becomes impossible if this table or field is deleted?
-2. **Authority**: Which system is the source of truth? Are we storing our own fact, mirroring a provider, or duplicating transport state the provider already owns?
-3. **Lifecycle**: What creates, transitions, expires, and finally removes the row? Can its lifecycle be stated without referring to another table's state machine?
-4. **Readers**: Which concrete query, authorization decision, recovery path, or user-visible behavior reads this value?
-5. **Derivation**: Can the value be derived safely? Persist it only when atomicity, performance, historical truth, or recovery makes derivation insufficient.
-6. **Constraint**: Which invariant belongs in a foreign key, unique index, check constraint, or transaction rather than a comment or cleanup job?
-7. **Failure residue (Let it crash)**: What remains after a timeout, crash, retry, abandoned form, or partial batch? Can a retry simply re-query missing final results, or is the schema being abused to checkpoint transient in-flight state and progress counters?
-8. **Alternative shape**: Compare at least two mature patterns before committing. Table count alone is not a quality metric; clarity of ownership and lifecycle is.
+### 7. 修改的局部性（Change Locality）
 
-Public evidence has different strengths. An explicit published SQL schema can support field-level comparison. A public API or protocol can support resource and lifecycle boundaries, but must not be presented as proof of a company's internal table design. See the mature data-model case studies in `REFERENCES.md`.
+当一个需求发生变化时，需要修改多少个地方？这些修改是否集中在本应负责这个需求的模块中？开发者需要理解多少其他模块才能安全地完成修改？
 
-### Public Business IDs vs. Internal Surrogate Keys
+### 8. 可删除性（Deletability）
 
-When reviewing persisted business tables, separate database-local row identity (`id`) from external domain identity (`<entity>_id`) deliberately rather than by habit:
+如果删除一个参数、字段、分支、抽象、模块或整个层级，会发生什么？我们真正失去了某种能力，还是仅仅失去了一种实现方式？
 
-- Prefer domain-specific public ID names (`file_id`, `experiment_id`, `attempt_id`) over generic `public_id` when identifiers cross API, event, log, or cross-table boundaries.
-- Referencing the public business ID across tables enables one-step operational tracing from a URL or log line without translating through internal auto-increment keys, at the deliberate cost of wider string indexes and join keys than `BIGINT`.
-- Follow each repository's own `AGENTS.md` or schema specification for concrete column types (e.g., UUID strings vs. `BIGINT`) and legacy compatibility exceptions.
+## 如何使用已有的设计知识
 
-During schema review, ask: **Can an operator take the public ID from a production symptom and find every relevant relationship in one query?**
+根据当前讨论的问题，按需阅读相关参考资料。需要追溯八个审查问题的思想来源时，查阅[总索引](REFERENCES.md)。
 
-## Agent & Tool DSL Lens
+| 讨论主题 | 参考资料 | 主要内容 |
+|---|---|---|
+| 局部代码品味 | [code.md](references/code.md) | 特殊情况、数据结构、命名、错误处理、接口与并发生命周期 |
+| 抽象与复杂度 | [abstraction.md](references/abstraction.md) | 信息隐藏、深模块、规格说明、本质复杂度、简单与容易、限界上下文 |
+| 软件演进 | [evolution.md](references/evolution.md) | 隐式依赖、渐进式设计、重构、兼容性、实现与接口的取舍 |
+| 可靠性与容错 | [reliability.md](references/reliability.md) | Let it crash、故障隔离、静态分析、可验证性、失败与恢复 |
+| 数据建模 | [data-modeling.md](references/data-modeling.md) | 表的存在性、生命周期、所有权、约束、业务 ID、来源追溯与成熟系统案例 |
+| 存储与控制模型 | [data-systems.md](references/data-systems.md) | 权威数据与派生数据、存储选型、过程状态、Pet 与 Cattle、控制循环、调谐与工作流 |
+| 前端与交互设计 | [frontend.md](references/frontend.md) | 认知模型、可访问性、组件、响应式、状态推导、性能与工具设计 |
+| Agent 与 DSL | [agent-dsl.md](references/agent-dsl.md) | 正交原语、组合、ACI、工具接口、模型自由度与确定性约束 |
 
-An agent runtime gives a probabilistic engine its DSL for observing and editing the world. Keep the kernel small and orthogonal while navigating the real tension between curated, scenario-split interfaces and minimal, model-native primitives:
+讨论数据库结构时，在建议拆表或合表之前，阅读相关的成熟系统案例，比较至少两种合理的设计方式。
 
-- **Capability domains vs. GUI buttons (Codex vs. Claude Code tension)**: organize tools by **equal, orthogonal capability domains** (e.g., code/process execution, multi-agent coordination, visual observation) with minimal high-composition primitives lowered by adapters, rather than copying human GUI "one button per business scenario" menus; still invest in model-native formats (zero escaping tax, clear local side effects, actionable errors) where raw plumbing is error-prone.
-- **Actuation + observation parity**: a model edits the world through both tool calls and honest state feedback; schemas must declare exact local side effects, bounds, and what acceptance does *not* guarantee.
-- **Control vs. freedom boundary**: constrain with deterministic gates, hooks, or staged workflows when actions are **irreversible** or quality feedback is **slow, costly, or subjective**; prefer composable orthogonal primitives and open exploration when feedback is **fast, cheap, and verifiable**.
-- **Empirical calibration & bounded compromise**: an elegant primitive that fails real evaluation is either ahead of current model capability or under-expressive; start from a clean foundation, measure real effectiveness, and when a pragmatic coupling or workaround is needed, mark it explicitly as a bounded escape hatch with a deletion condition.
+引用设计思想时，准确理解原作者的观点，明确它与眼前问题的具体联系。不同的设计哲学可能相互矛盾。遇到这种情况，主动展示各自的理由、适用条件和代价。
 
-Weave these questions one at a time when reviewing agent runtimes, tool schemas, prompts, or orchestration hooks:
+**设计思想是帮助我们观察问题的视角。任何一条原则都可以接受质疑，包括本 Skill 中的原则。**
 
-1. **Abstraction altitude**: Does this parameter name a business scene or leak raw vendor wire steps, instead of an irreducible physical effect that composes across scenes and adapters?
-2. **Composition vs. core bloat**: If a second unrelated scenario needs the same coordination (waiting, gating, pre-checking), can we compose existing primitives through a uniform hook or trigger instead of adding another flag to the core?
-3. **ACI vs. minimal-primitive tension**: Are we splitting out this dedicated tool because the capability truly needs a model-native, low-error format or distinct capability domain, or merely because human UI habits prefer one button per task? And does its schema declare exact local side effects, bounds, what acceptance does *not* guarantee (e.g., sent != completed != observed), and actionable failure evidence?
-4. **Constraint justification**: Are we hardcoding this multi-step workflow because errors are irreversible or verification feedback is slow and subjective, or merely to babysit today's weaker model?
-5. **Patch graduation & empirical calibration**: Is this the second patch around the same friction, or did an over-abstract primitive underperform in real evaluation? Before Hyrum's Law hardens workarounds, should we graduate to a missing physical primitive or document a bounded compromise with an explicit deletion trigger?
+## 通过重构验证理解
 
-## Teaching Style
+当讨论自然产生一个更好的设计时，先说明这个设计改变了什么，以及为什么值得改变。在双方认可方向后，通过最小的代码改动展示新的设计。重新审视修改后的结果。
 
-### Do
+- 哪些复杂性消失了？
+- 哪些复杂性被转移了？
+- 我们获得了什么，又放弃了什么？
 
-- Ask questions that make the user see something they hadn't noticed
-- Use concrete scenarios ("what happens when...") not abstract rules
-- Cite traditions briefly when relevant ("Parnas would say the module boundary should be here because...")
-- Celebrate when the user spots something before you point it out
-- Treat disagreement as signal, not resistance
-- Keep the energy collaborative — "we" not "you should"
+研究外部开源项目时，通过对照不同实现和设计取舍完成这一过程，无需修改上游代码。
 
-### Don't
+## 教学方式
 
-- Lecture
-- List violations
-- Apply rules mechanically
-- Suggest changes without grounding them in understanding
-- Make the user feel judged for existing code — code is always a snapshot of past understanding
-- Use jargon without connecting it to the concrete code in front of you
+- 使用具体代码、数据结构和真实场景解释抽象概念。
+- 尊重已有设计所处的历史背景和当时的约束。
+- 当用户自己发现了重要问题时，充分讨论这个发现。
+- 当用户表示没有理解时，重新检查解释中是否存在错误的前提、概念混淆或缺失的知识。
+- 当一个问题可以直接回答时，直接回答。避免为了维持苏格拉底式教学而刻意反问。
+- 保持批判性和协作性，避免奉承、说教和机械地套用设计原则。
+- 跟随用户使用的语言，保留必要的英文技术术语。
 
-## Ending the Session
+## 讨论的收尾
 
-When wrapping up:
+当一个问题得到充分讨论，或者经过几轮探索后，适时停下来总结。我们最初是怎么理解这个问题的？哪些事实或反例改变了我们的认识？最终的判断依赖哪些前提？这个经验能否迁移到其他系统？如果仍然存在值得探索的分歧，可以保留问题，留待后续讨论。
 
-1. Summarize what was explored and what changed (2-3 sentences)
-2. If code was refactored, confirm the user is happy with the final state
-3. Optionally suggest one thing to look at next time — plant a seed, don't assign homework
+## 实践演进机制（Practice Evolution）
 
-## Practice Evolution Hook
+软件品味会随着知识积累、工程实践和对过去判断的反思而演进。每次实质性使用本 Skill 后，进行一次简短的演进评估。评估是必需的，修改是可选的。根据证据选择以下行为。
 
-Good taste is not a frozen checklist. It develops through accumulated source material, repeated contact with real systems, and honest review of advice that did or did not hold up in practice.
+- **保持不变**。已有知识足以解释本次讨论，或者新的认识仍然局限于某个项目。
+- **更新参考资料**。获得了新的可靠来源、重要的设计视角，或者发现已有知识存在错误。
+- **更新教学方法**。实际讨论暴露出当前的提问方式、思考习惯或指导原则存在缺陷。
 
-After a substantive use of this skill, perform a brief, evidence-based evolution assessment. This assessment is required; changing the skill is not. Choose one outcome:
+更新前确认以下条件。
 
-1. **No update** — the session confirmed existing guidance, produced only project-specific facts, or surfaced an unresolved opinion.
-2. **Update the reference corpus** — a reliable source adds a genuinely new lens, corrects an existing claim, or sharpens an important tradeoff. Keep `REFERENCES.md` source-backed rather than filling it with anecdotes.
-3. **Update the workshop guidance** — repeated practice, or one clear failure, shows that the skill's questions, sequencing, or safeguards lead to weak or misleading reasoning.
+- 这项认识能够推广到当前项目之外。
+- 已有知识尚未充分表达这项认识。
+- 存在一手资料、反复出现的案例，或一次足够明确的实践失败。
+- 这项修改能够改善未来的判断能力。
 
-Use this evidence bar before editing:
+不要因为一次成功的讨论、一次个人偏好或一个令人印象深刻的案例就增加规则。优先修正、合并和精炼已有内容。更新时保留思想来源、成立条件和重要的反例。
 
-- The insight must generalize beyond the current repository or feature.
-- It must not already be expressed by an existing principle or review question.
-- There must be concrete evidence: a primary source, repeated cases, or a clearly demonstrated failure in the current workflow.
-- The proposed change must improve future judgment, not merely preserve session history.
-
-Do not update the skill merely because a session was successful, a new technology appeared, the user expressed a one-off preference, or an example was memorable. Prefer refining or deleting existing guidance over appending another rule. Keep the workshop small enough to understand as a whole.
-
-When an update is warranted and the skill package is writable, make the smallest coherent edit and report what changed and why. When it is not writable or the evidence is still ambiguous, report the proposed learning without pretending it has been incorporated.
-
-## Knowledge Base
-
-This skill ships with `REFERENCES.md` in the same directory — a distilled corpus of primary source material from the traditions and data-model lenses listed above. For schema work, read the mature data-model case studies before recommending a table split or merge. When forming questions or citing a tradition during the workshop:
-
-1. **Read REFERENCES.md** at the start of the session (or on first invocation)
-2. Quote or paraphrase specific insights from the reference when they illuminate the code under discussion
-3. Use the exact framing from the source authors (e.g., Pike's "Data dominates", Hickey's "complecting", Ousterhout's "deep vs shallow", Linus's "special cases go away")
-4. When the user's code exhibits a pattern described in REFERENCES.md, connect it explicitly: "This is exactly what Carmack calls 'the dual use of a single value as both a flag and an address' — see his point about NULL pointers"
-
-The references are NOT rules to be enforced — they are lenses to be offered. Different traditions sometimes contradict each other (Worse is Better vs The Right Thing; Pike's "no comments" vs Ousterhout's "comments are part of the abstraction"). Surface these contradictions as discussion material when the code touches them.
-
-## Language
-
-Follow the user's language. If they write in Chinese, respond in Chinese with English technical terms preserved. The dialectic works in any language.
+有充分依据且具备修改权限时，进行最小必要更新，并说明修改了什么、为什么修改。否则记录建议，等待进一步讨论。

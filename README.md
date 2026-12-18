@@ -11,7 +11,7 @@
 | [`collab`](./skills/collab/SKILL.md) | 探测本机 `pi` / `codex` / `claude` 可用模型，执行只读审查、冷读辩论或隔离试写。用 `battle --no-repo` 只讨论给定材料 |
 | [`grilling`](./skills/grilling/SKILL.md) | 沿设计树前沿分轮拷问高返工结构决策（事实自查、推荐答案、收尾输出决策总结表） |
 | [`agents-md`](./skills/agents-md/SKILL.md) | 管理 `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`：改前亮出现状与减法核查、确认落盘、改后输出全文 |
-| [`software-taste`](./skills/software-taste/SKILL.md) | 审查表结构、状态所有权、生命周期、抽象深度与 Agent DSL，检查控制器如何让实际状态收敛到期望状态 |
+| [`software-taste`](./skills/software-taste/SKILL.md) | 结合真实代码和反例检验双方的设计判断，按需查阅[八类设计资料](./skills/software-taste/REFERENCES.md)。[Pet 与 Cattle](./skills/software-taste/references/data-systems.md#pet-与-cattle) 讨论哪些任务可以重跑、哪些事实必须保留 |
 | [`abstract-like-zen`](./skills/abstract-like-zen/SKILL.md) | 站在当前系统的角度，讲清谁给谁什么、拿到结果后怎么做，再看遗漏了什么、还能删掉什么。[案例](./skills/abstract-like-zen/references/boundary-anti-patterns.md)讲评测平台、取消转码和审批回执中的设计取舍 |
 | [`trim-cn-tech-doc`](./skills/trim-cn-tech-doc/SKILL.md) | 逐节列出删减项和信息损失，确认后精简中文技术文档。用 [record_iteration.py](./skills/trim-cn-tech-doc/scripts/record_iteration.py) 去重记录已接受的改写，更新规则时核对[现有用例](./skills/trim-cn-tech-doc/evals/evals.json) |
 | [`plain-mr-summary`](./skills/plain-mr-summary/SKILL.md) | 用大白话总结 MR / PR / 分支改动与问题根因 |
