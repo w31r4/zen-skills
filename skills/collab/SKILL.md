@@ -24,6 +24,9 @@ description: 调用本机其他 CLI Agent（pi / codex / claude）执行独立�
 | `battle` | 只读冷读（纯设计探讨可加 `--no-repo`） | `collab.py battle --agent <...> [--model <m>] [--no-repo] --cd <repo> --prompt-file <p> --output <out.md>` |
 | `worktree` | 自动在 `/tmp/collab-worktree-*` 建隔离 detached worktree 并放开写工具 | `collab.py worktree --agent <...> [--model <m>] --cd <repo> --prompt-file <p> --output <out.md>` |
 
+- `battle --no-repo` 从空的临时目录启动，关闭文件工具。把讨论所需的材料写进提示词，不能同时传 `--add-dir`。此时只向 Codex 传递模型与 provider 名称，依赖用户配置的自定义 provider 不可用。
+- 对 Codex，`--add-dir` 只在提示词中列出只读参考目录，保留沙箱原有的读写权限。需要强制全程只读时使用 `review` 或 `battle`。
+
 ## 3. Prompt 与审查收口规则
 
 - **`review` 分两条独立轴检查**（不混排、仅限当前变更与验收边界，禁止编造信任边界外的极端科幻假设）：

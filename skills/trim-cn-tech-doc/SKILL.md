@@ -84,7 +84,7 @@ description: 精简已有中文技术文档，删除 AI 腔、英文直译、术
 
 没有新模式时不写任何记录。有候选时读取 `references/self-iteration.md`，使用 `scripts/record_iteration.py` 追加到本地 `self-iteration.jsonl`。只记录最小 before/after 片段和证据，不保存整篇文档。
 
-候选记录不会自动修改 skill。只有用户明确要求更新、补充或维护 skill 时，才将稳定例子加入 `references/plain-language-patterns.md` 和 `evals/`，然后运行测试与 `quick_validate.py`。
+只有用户明确要求更新、补充或维护 skill 时，才按 [候选晋升流程](references/self-iteration.md) 补充例子、核对用例并校验技能格式。
 
 ## AI 写作病清单
 

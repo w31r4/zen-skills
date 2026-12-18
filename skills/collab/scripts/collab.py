@@ -4,16 +4,19 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
-import tomllib
 import uuid
+from contextlib import nullcontext
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import tomllib
 
 DEFAULT_AGENT = "pi"
 DEFAULT_EFFORT = "high"
@@ -60,7 +63,7 @@ def _probe_pi(pi_bin: str) -> dict:
     if not exe:
         return info
     try:
-        proc = subprocess.run([exe, "--list-models"], capture_output=True, text=True, timeout=15)
+        proc = subprocess.run([exe, "--list-models"], capture_output=True, text=True, timeout=15, check=False)
         if proc.returncode != 0:
             info["error"] = (proc.stderr or proc.stdout).strip()
             return info
@@ -95,7 +98,7 @@ def _probe_codex(codex_bin: str) -> dict:
         "default_effort": None,
         "models": [],
     }
-    cfg_path = Path.home() / ".codex" / "config.toml"
+    cfg_path = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "config.toml"
     if cfg_path.is_file():
         try:
             cfg = tomllib.loads(cfg_path.read_text(encoding="utf-8"))
@@ -450,6 +453,7 @@ def _run_codex(
     cwd: Path,
     output_path: Path,
     read_only: bool,
+    no_tools: bool,
     add_dirs: list[Path],
     resume_id: str | None,
     extra_meta: dict,
@@ -457,16 +461,35 @@ def _run_codex(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     log_path = output_path.with_suffix(output_path.suffix + ".log")
     meta_path = output_path.with_suffix(output_path.suffix + ".meta.json")
-    sandbox = "read-only" if read_only else "workspace-write"
+    model = args.model
     provider = "telos_litellm" if args.provider == "litellm" else args.provider
 
-    cmd = [args.codex_bin, "exec", "-s", sandbox, "-C", str(cwd)]
-    for ad in add_dirs:
-        cmd.extend(["--add-dir", str(ad)])
+    cmd = [args.codex_bin, "exec", "-C", str(cwd)]
+    if no_tools:
+        defaults = _probe_codex(args.codex_bin)
+        model = model or defaults["default_model"]
+        provider = provider or defaults["default_provider"]
+        # Codex's standard read-only sandbox still permits reading the repository.
+        cmd.extend([
+            "--skip-git-repo-check", "--ephemeral", "--ignore-user-config", "--strict-config",
+            "-c", 'approval_policy="never"',
+            "-c", 'default_permissions="collab"',
+            "-c", 'permissions.collab.filesystem={":minimal"="read", ":workspace_roots"="read"}',
+            "-c", "project_doc_max_bytes=0",
+        ])
+        for feature in ("shell_tool", "view_image", "apps", "plugins", "memories", "hooks"):
+            cmd.extend(["--disable", feature])
+    else:
+        cmd.extend(["-s", "read-only" if read_only else "workspace-write"])
+
+    # Codex --add-dir grants write access. Reference paths belong in the prompt.
+    guard = _build_guard(extra_meta["mode"], add_dirs, read_only)
+    if guard:
+        prompt_text = f"{guard}\n\n{prompt_text}"
     if resume_id:
         cmd.extend(["resume", resume_id])
-    if args.model:
-        cmd.extend(["-m", args.model])
+    if model:
+        cmd.extend(["-m", model])
     if provider:
         cmd.extend(["-c", f'model_provider="{provider}"'])
     if args.effort:
@@ -491,7 +514,7 @@ def _run_codex(
     meta = {
         "agent": "codex",
         "provider": provider,
-        "model": args.model,
+        "model": model,
         "effort": args.effort,
         "session_id": sid,
         "exit_code": rc,
@@ -615,6 +638,7 @@ def _dispatch(
             cwd=cwd,
             output_path=output_path,
             read_only=read_only,
+            no_tools=no_tools,
             add_dirs=add_dirs,
             resume_id=resume_id,
             extra_meta=extra_meta,
@@ -665,21 +689,21 @@ def cmd_review(args: argparse.Namespace) -> int:
 
 
 def cmd_battle(args: argparse.Namespace) -> int:
-    cwd = Path(args.cd).resolve()
-    output_path = Path(args.output).resolve()
-    add_dirs = [Path(d).resolve() for d in (args.add_dir or [])]
-    extra_meta = {"mode": "battle", "sandbox": "read-only", "no_repo": bool(args.no_repo)}
-    rc, _ = _dispatch(
-        args=args,
-        prompt_text=_read_prompt(args),
-        cwd=cwd,
-        output_path=output_path,
-        read_only=True,
-        no_tools=bool(args.no_repo),
-        add_dirs=add_dirs,
-        resume_id=None,
-        extra_meta=extra_meta,
-    )
+    if args.no_repo and args.add_dir:
+        raise ValueError("--no-repo and --add-dir cannot be used together.")
+    workdir = TemporaryDirectory(prefix="collab-") if args.no_repo else nullcontext(args.cd)
+    with workdir as cwd:
+        rc, _ = _dispatch(
+            args=args,
+            prompt_text=_read_prompt(args),
+            cwd=Path(cwd).resolve(),
+            output_path=Path(args.output).resolve(),
+            read_only=True,
+            no_tools=args.no_repo,
+            add_dirs=[Path(d).resolve() for d in (args.add_dir or [])],
+            resume_id=None,
+            extra_meta={"mode": "battle", "sandbox": "read-only", "no_repo": args.no_repo},
+        )
     return rc
 
 
@@ -791,7 +815,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_bat = sub.add_parser("battle", help="Run cold-read adversarial critique / second opinion")
     add_run_args(p_bat)
-    p_bat.add_argument("--no-repo", action="store_true", help="Disable filesystem tools for pure design critique")
+    p_bat.add_argument("--no-repo", action="store_true", help="Run in an empty directory without filesystem tools or --add-dir")
     p_bat.set_defaults(func=cmd_battle)
 
     p_res = sub.add_parser("resume", help="Resume a pi/codex session by UUID (bounded read-only checks)")

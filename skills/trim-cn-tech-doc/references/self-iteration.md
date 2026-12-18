@@ -47,7 +47,11 @@ python3 scripts/record_iteration.py \
 1. 将最小 before/after 例子加入 `references/plain-language-patterns.md`；
 2. 将覆盖该模式的输入加入 `evals/`，并更新 `evals/evals.json`；
 3. 只有工作流发生变化时才修改 `SKILL.md`；
-4. 运行 `python3 -m unittest discover -s tests -v`；
-5. 运行 skill-creator 的 `quick_validate.py`。
+4. 按 `evals/evals.json` 的 `id` 找到 `evals/material-<id>-*.md`，把对应路径填入 `prompt` 的“本地路径”，逐项核对受影响用例的实际结果与 `expected_output`。
+5. 在技能目录下运行 skill-creator 的格式校验器。
+
+```bash
+uv run --with pyyaml python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" .
+```
 
 候选不通过时保留记录，并将 `status` 更新为 `rejected` 需要另行设计；当前记录脚本只负责安全追加 `candidate`，不会改写历史。
