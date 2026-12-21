@@ -28,7 +28,7 @@ When the target is a schema, classify each proposed table before discussing colu
 
 One table should normally own one lifecycle. Mixing roles is allowed only when the simpler design has a named tradeoff, such as Rails Active Storage creating a durable blob before attachment and accepting orphan cleanup.
 
-Use these questions internally and introduce them one at a time:
+Investigate these questions yourself using the actual schema, callers, migrations, and cleanup paths. Bring the findings and any remaining tradeoffs to the discussion.
 
 1. **Existence**: What product capability becomes impossible if this table or field is deleted?
 2. **Authority**: Which system is the source of truth? Are we storing our own fact, mirroring a provider, or duplicating transport state the provider already owns?
@@ -49,7 +49,7 @@ When reviewing persisted business tables, separate database-local row identity (
 - Referencing the public business ID across tables enables one-step operational tracing from a URL or log line without translating through internal auto-increment keys, at the deliberate cost of wider string indexes and join keys than `BIGINT`.
 - Follow each repository's own `AGENTS.md` or schema specification for concrete column types (e.g., UUID strings vs. `BIGINT`) and legacy compatibility exceptions.
 
-During schema review, ask: **Can an operator take the public ID from a production symptom and find every relevant relationship in one query?**
+Trace a public ID from a production symptom through the schema. **Can an operator find every relevant relationship in one query?**
 
 ---
 

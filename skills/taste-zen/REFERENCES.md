@@ -1,10 +1,10 @@
-# Taste Zen References
+# 软件品味参考资料
 
-Distilled from primary sources. Agent should draw from these when asking questions or citing traditions during the Socratic workshop.
+这些资料整理自原著、设计文档和开源实现。读到一个有意思的设计时，沿着出处去看它解决了什么问题，再回到手里的代码，找出两边的约束有什么不同。
 
 ## 按主题查阅
 
-原专题编号保留，按当前问题选择对应文件。八个审查问题的思想来源和提问示例见下文。
+保留原来的 32 个专题编号，方便追溯出处。
 
 | 主题 | 原专题 | 作者与案例 |
 |---|---|---|
@@ -19,9 +19,9 @@ Distilled from primary sources. Agent should draw from these when asking questio
 
 ---
 
-## The 8 审查 Questions (Synthesis)
+## 旧版八个审查问题的思想来源
 
-When examining any piece of code, ask:
+正文把这些想法归纳为六个方向。这里保留原来的八个视角。挑选和当前设计有关的问题，自己去代码里寻找答案。
 
 1. **Special cases** (Linus): Does this eliminate special cases, or add them?
 2. **Hidden decisions** (Parnas/Ousterhout): Does the boundary hide a real design decision, or is it a shallow wrapper?
@@ -32,22 +32,34 @@ When examining any piece of code, ask:
 7. **Change locality** (Brooks/Ousterhout): Does this make future changes more local or more global?
 8. **Deletability** (SRE/Carmack): Can anything be removed — a parameter, branch, abstraction, layer — without losing correctness?
 
-## 讨论中的提问示例
+## 一个问题能带你查到什么？
 
-**Good:** "This function takes 4 parameters that always travel together. What's the relationship between them — are they aspects of one concept, or genuinely independent inputs?"
+**四个参数总是一起出现。** 看调用方从哪里获得它们，有没有单独替换其中一个的需求。四个值若共同描述一个概念，把它们放在一起能保证什么约束？
 
-**Good:** "I notice the error handling here re-checks a condition that the caller already verified. What's the contract between caller and callee — who owns that invariant?"
+**调用方已经做过一次检查。** 查其他入口是否也保证这个条件，看看两次检查之间状态还能不能改变。漏看一个入口，就可能把保护所有调用方的最后一次检查当成冗余。
 
-**Good:** "There are three places that know about this enum's cases. If you added a new case tomorrow, how many files would you touch?"
+**三个地方都认识同一个枚举。** 找到上次增加枚举值的提交。三个地方重复同一个判断，和三个地方分别负责存储、展示、兼容旧格式，改动的文件数可能相同，值得合并的东西却不同。
 
-**Bad:** "This violates the Single Responsibility Principle." (prescription, not question)
+**如果这张表明天消失了，我们究竟失去了什么？** 找出依赖它的查询，从剩下的数据尝试还原一行。能重算出当前值，也可能永远找不回当时用户确认的那个版本。对照 [Pet 与 Cattle](references/data-systems.md#pet-与-cattle)。
 
-**Bad:** "You should extract this into a helper." (solution without understanding)
+“违反单一职责”“抽个函数”“按最佳实践拆表”都没解释具体困难。把触发问题的调用、使判断发生变化的证据和改法的代价讲清楚，用户才有机会独立检验你的结论。
+
+## 怎样把原则讲到具体代码里
+
+假设一个文件接口返回磁盘上的绝对路径，几个插件取到路径后直接打开文件。现在我们想把文件迁到对象存储。
+
+从 [David Parnas 的信息隐藏原则](https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html)看，文件放在哪里是一个很可能变化的决定。接口把路径交了出去，插件也就得知道怎样访问这块磁盘。如果插件只需要文件内容，让它用文件标识打开数据流，存储方式就可以独立变化。
+
+[Hyrum 定律](https://www.hyrumslaw.com/)提醒我们，接口的使用者足够多时，任何能观察到的行为都可能有人依赖。即使文档没承诺永远返回本地路径，那几个直接打开文件的插件也已经依赖了这个行为。假如还有一个插件把路径交给只能读取本地文件的程序，只提供数据流就会让它失效。
+
+我会让新接口隐藏存储位置，同时给确实需要本地文件的调用方提供获取临时副本的方式，讲清副本由谁清理。这是针对这个例子的设计判断。若所有调用方都能消费数据流，临时副本也可以省掉。
 
 ## 如何引用相互冲突的设计观点
 
-1. Quote or paraphrase specific insights from the reference when they illuminate the code under discussion
-2. Use the exact framing from the source authors (e.g., Pike's "Data dominates", Hickey's "complecting", Ousterhout's "deep vs shallow", Linus's "special cases go away")
-3. When the user's code exhibits a pattern described in the relevant topic file, connect it explicitly: "This is exactly what Carmack calls 'the dual use of a single value as both a flag and an address' — see his point about NULL pointers"
+引用观点时核对原意，指出它解释了眼前哪段代码。例如 Pike 关注数据结构怎样支配程序，Hickey 关注独立的概念怎样纠缠在一起，Ousterhout 关注接口替调用方隐藏了多少复杂性，Torvalds 关注怎样让特殊情况自然消失。Carmack 对空指针的讨论可以帮助我们察觉一个值同时充当标志和地址的风险。
 
-The references are NOT rules to be enforced — they are lenses to be offered. Different traditions sometimes contradict each other (Worse is Better vs The Right Thing; Pike's "no comments" vs Ousterhout's "comments are part of the abstraction"). Surface these contradictions as discussion material when the code touches them.
+两种观点冲突时，找出它们分别想解决的问题。例如比较“Worse is Better”和“The Right Thing”各自愿意把复杂性留给谁。讨论注释时，对照 Pike 和 Ousterhout 的理由，看看读者缺少的信息能否通过改进代码表达，哪些接口约定仍需要写下来。
+
+## 哪些经验值得留下？
+
+一次有明确证据的失败、反复出现的现象或可靠的一手资料，都可能改变已有判断。复查它适用的范围、能推翻它的反例和已有资料的覆盖情况。项目特有的事实留在项目里。能迁移到其他系统的经验，优先修正相关专题，在获准修改时保留出处并说明改动。

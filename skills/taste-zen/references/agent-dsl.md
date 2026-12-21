@@ -16,7 +16,7 @@ An agent runtime gives a probabilistic engine its DSL for observing and editing 
 - **Control vs. freedom boundary**: constrain with deterministic gates, hooks, or staged workflows when actions are **irreversible** or quality feedback is **slow, costly, or subjective**; prefer composable orthogonal primitives and open exploration when feedback is **fast, cheap, and verifiable**.
 - **Empirical calibration & bounded compromise**: an elegant primitive that fails real evaluation is either ahead of current model capability or under-expressive; start from a clean foundation, measure real effectiveness, and when a pragmatic coupling or workaround is needed, mark it explicitly as a bounded escape hatch with a deletion condition.
 
-Weave these questions one at a time when reviewing agent runtimes, tool schemas, prompts, or orchestration hooks:
+Use these questions to examine the runtime, tool schemas, prompts, or orchestration hooks yourself. Trace a real call and compare what the tool promises with the effect the agent can observe.
 
 1. **Abstraction altitude**: Does this parameter name a business scene or leak raw vendor wire steps, instead of an irreducible physical effect that composes across scenes and adapters?
 2. **Composition vs. core bloat**: If a second unrelated scenario needs the same coordination (waiting, gating, pre-checking), can we compose existing primitives through a uniform hook or trigger instead of adding another flag to the core?
